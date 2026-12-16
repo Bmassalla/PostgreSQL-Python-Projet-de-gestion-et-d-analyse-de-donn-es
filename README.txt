@@ -62,4 +62,4 @@ Développement d'un script Python utilisant `psycopg2` pour se connecter à Post
 - `database/` : sauvegarde de la base de données.
 
 
-Projet réalisé dans le cadre de la formation Data Engineer – DataScientest.
+Projet réalisé dans le cadre de la formation Data Engineer – LIORA (DataScientest).

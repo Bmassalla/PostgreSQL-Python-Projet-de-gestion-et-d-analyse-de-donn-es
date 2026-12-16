@@ -1,0 +1,37 @@
+ PARTIE 1 : insertion des données
+
+INSERT INTO anime_type (type_id, name_type) VALUES (1,'TV'),(2,'Movie');
+
+INSERT INTO source (source_id, name_source) VALUES (1,'Original'),(2,'Manga');
+
+INSERT INTO rating (rating_id, name_rating) VALUES (1,'R - 17+ (violence & profanity)'), (2,'PG-13 - Teens 13 or older');
+
+INSERT INTO genre (genre_id, name_genre) VALUES (1,'Action'),(2,'Adventure'),(3,'Drama'),(4,'Sci-Fi'),(5,'Space'),(6,'Shounen'),(7,'Military');
+
+INSERT INTO producer (producer_id, name_producer) VALUES (1,'Bandai Visual'),(2,'Sunrise'),(3,'TV Tokyo'),(4,'Shueisha'),(5,'Fuji TV'),(6,'Sotsu'),(7,'Sony Music Entertainment');
+
+INSERT INTO studio (studio_id, name_studio) VALUES (1,'Sunrise'),(2,'Bones'),(3,'Studio Pierrot'),(4,'Toei Animation');
+
+INSERT INTO anime (anime_id, english_name, score, episodes, aired_start, aired_end,
+                   premiered_season, premiered_year, duration_minutes, ranked, popularity,
+                   type_id, source_id, rating_id) VALUES (1,'Cowboy Bebop',8.78,26,'1998-04-03','1999-04-24','Spring',1998,24,28.0,39,1,1,1),
+ (2,'Cowboy Bebop:The Movie',8.39,1,'2001-09-01','2001-09-01',NULL,NULL,115,159.0,518,2,1,1),
+ (3,'Naruto',7.91,220,'2002-10-03','2007-02-08','Fall',2002,23,660.0,8,1,2,2),
+ (4,'One Piece',8.52,NULL,'1999-10-20',NULL,'Fall',1999,24,95.0,31,1,2,2),
+ (5,'Mobile Suit Gundam SEED',7.79,50,'2002-10-05','2003-09-27','Fall',2002,24,850.0,1057,1,1,1),
+ (6,'機動戦士ガンダムSEED DESTINY',7.22,50,'2004-10-09','2005-10-01','Fall',2004,24,2687.0,1530,1,1,1);
+
+INSERT INTO anime_genre (anime_id, genre_id) VALUES
+ (1,1),(1,2),(1,3),(1,4),(1,5),
+ (2,1),(2,3),(2,4),(2,5),
+ (3,1),(3,2),(3,6),
+ (4,1),(4,2),(4,6),
+ (5,1),(5,3),(5,7),(5,4),(5,5),
+ (6,1),(6,3),(6,7),(6,4),(6,5);
+
+INSERT INTO anime_producer (anime_id, producer_id) VALUES
+ (1,1),(2,2),(2,1),(3,3),(3,4),(4,5),(4,4),(5,6),(5,7),(6,6),(6,7);
+
+INSERT INTO anime_studio (anime_id, studio_id) VALUES
+ (1,1),(2,2),(3,3),(4,4),(5,1),(6,1);
+

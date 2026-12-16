@@ -1,0 +1,58 @@
+Justifications des modications 
+
+
+1. Colonnes multivaluées : Genres, Producers, Studios
+
+Problème : une cellule contient plusieurs valeurs ([Action, Adventure, Drama, Sci-Fi, Space]). Cela viole la 1FN, qui exige des valeurs atomiques.
+Modification : une table par concept (genre, producer, studio) et une table de jonction (anime_genre, anime_producer, anime_studio).
+Raison : un anime a plusieurs genres, et un genre concerne plusieurs animes (relation plusieurs-à-plusieurs, N,N). En Merise, une association N,N devient une table à clé primaire composée. 
+Cela évite la redondance et permet de requêter par genre, producteur ou studio.
+
+2. Aired : « Apr 3, 1998 to Apr 24, 1999 »
+
+Problème : une chaîne de texte qui contient deux dates, non exploitable pour des calculs.
+Modification : aired_start et aired_end (type DATE).
+Raison : atomicité et types adaptés (tri chronologique, durée de diffusion). aired_end reste NULL pour One Piece (« ? », série en cours). Pour le film, début et fin sont identiques.
+
+3. Premiered : « Fall 2002 »
+
+Problème : saison et année sont deux informations dans une seule colonne.
+Modification : premiered_season et premiered_year.
+Raison : atomicité, et possibilité de filtrer par année ou par saison. Les deux sont NULL pour le film, qui n'a pas de saison.
+
+4. Duration : « 24 min. per ep. », « 1 hr. 55 min. »
+
+Problème : texte hétérogène, avec des unités et des formats différents.
+Modification : duration_minutes, un entier (24, 23, 115).
+Raison : valeur numérique exploitable pour les calculs et comparaisons, avec une unité unique.
+
+5. Type, Source, Rating
+
+Problème : ce sont des valeurs répétées (TV, Original, R - 17+ ...). Une même valeur est écrite plusieurs fois, avec un risque de fautes de saisie et d'incohérences (3FN).
+Modification : trois tables de référence (anime_type, source, rating), reliées à anime par des clés étrangères.
+Raison : chaque valeur est stockée une seule fois. Une modification se fait à un seul endroit, et les valeurs possibles sont contrôlées par la contrainte de clé étrangère.
+
+6. Producers et Studios séparés
+Le dataset les distingue, donc on garde deux tables. Un même acteur (par exemple Sunrise) peut être studio d'un anime et producteur d'un autre.
+
+7. Clés primaires
+
+anime_id : l'identifiant du dataset est conservé (clé naturelle).
+Tables de référence : un identifiant entier auto-incrémenté (SERIAL), pour ne pas dépendre du texte comme clé.
+Tables de jonction : clé composée des deux identifiants, qui interdit les doublons.
+
+8. Valeurs manquantes et types
+
+episodes (One Piece) et aired_end acceptent NULL, puisque la donnée n'existe pas.
+ranked est en NUMERIC(8,1), car les valeurs ont une décimale (28.0, 2687.0).
+score est en NUMERIC(4,2), avec deux décimales.
+
+Normalisation
+Le MLD respecte :
+
+la 1FN : valeurs atomiques, plus de listes dans une cellule ;
+la 2FN : aucune dépendance partielle, car les tables de jonction n'ont que leur clé composée ;
+la 3FN : aucun attribut ne dépend d'un autre attribut non clé, car Type, Source et Rating sont isolés.
+
+
+

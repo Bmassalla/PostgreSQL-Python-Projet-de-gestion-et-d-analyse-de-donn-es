@@ -1,0 +1,59 @@
+PARTIE 1: creation des tables
+CREATE TABLE anime_type (
+    type_id   SERIAL PRIMARY KEY,
+    name_type VARCHAR(20) NOT NULL UNIQUE
+);
+
+CREATEE TABLE source (
+    source_id SERIAL PRIMARY KEY, 
+    name_source VARCHAR(30) NOT NULL UNIQUE);
+
+CREATE TABLE rating (
+    rating_id   SERIAL PRIMARY KEY,
+    name_rating VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE genre (
+    genre_id   SERIAL PRIMARY KEY,
+    name_genre VARCHAR(50) NOT NULL UNIQUE
+);
+CREATE TABLE producer (
+    producer_id   SERIAL PRIMARY KEY,
+    name_producer VARCHAR(100) NOT NULL UNIQUE
+);
+CREATE TABLE studio (
+    studio_id   SERIAL PRIMARY KEY,
+    name_studio VARCHAR(100) NOT NULL UNIQUE
+);
+CREATE TABLE anime (
+    anime_id           INTEGER PRIMARY KEY,
+    english_name       VARCHAR(255) NOT NULL,
+    score              NUMERIC(4,2),
+    episodes           INTEGER,                 
+    aired_start        DATE,
+    aired_end          DATE,                    
+    premiered_season   VARCHAR(10),             
+    premiered_year     SMALLINT,
+    duration_minutes   INTEGER,                
+    ranked             NUMERIC(8,1),
+    popularity         INTEGER,
+    type_id            INTEGER NOT NULL REFERENCES anime_type(type_id),
+    source_id          INTEGER NOT NULL REFERENCES source(source_id),
+    rating_id          INTEGER NOT NULL REFERENCES rating(rating_id)
+);
+CREATE TABLE anime_genre (
+    anime_id INTEGER REFERENCES anime(anime_id) ON DELETE CASCADE,
+    genre_id INTEGER REFERENCES genre(genre_id) ON DELETE CASCADE,
+    PRIMARY KEY (anime_id, genre_id)
+);
+CREATE TABLE anime_producer (
+    anime_id    INTEGER REFERENCES anime(anime_id) ON DELETE CASCADE,
+    producer_id INTEGER REFERENCES producer(producer_id) ON DELETE CASCADE,
+    PRIMARY KEY (anime_id, producer_id)
+);
+CREATE TABLE anime_studio (
+    anime_id  INTEGER REFERENCES anime(anime_id) ON DELETE CASCADE,
+    studio_id INTEGER REFERENCES studio(studio_id) ON DELETE CASCADE,
+    PRIMARY KEY (anime_id, studio_id)
+);
+

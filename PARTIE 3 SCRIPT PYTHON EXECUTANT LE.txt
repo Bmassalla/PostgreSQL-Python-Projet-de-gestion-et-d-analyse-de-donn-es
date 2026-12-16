@@ -1,0 +1,115 @@
+ PARTIE 3: SCRIPT PYTHON EXECUTANT LES REQUETESDE LA PARTIE 2
+
+
+import psycopg2
+
+ Connexion DB = {
+    "host": "localhost",
+    "port": 5432,
+    "user": "daniel",
+    "dbname": "examen_sql",
+    "password": "datascientest", 
+}
+
+REQUETES = [
+    ("Requête 1 : nombre de Pokémon par type (décroissant)",
+     """SELECT t.name_type AS type, COUNT(*) AS count
+        FROM pokemontype pt JOIN types t ON t.type_id = pt.type_id
+        GROUP BY t.name_type ORDER BY count DESC;"""),
+
+    ("Requête 2 : base_total > 600 (décroissant)",
+     """SELECT name AS name, base_total
+        FROM pokemon
+        WHERE base_total > 600
+        ORDER BY base_total DESC;"""),
+
+    ("Requête 3 : moyenne de base_total par type (croissant)",
+     """SELECT t.name_type AS type, AVG(p.base_total) AS average_base_total
+        FROM pokemon p
+        JOIN pokemontype pt ON pt.pokedex_number = p.pokedex_number
+        JOIN types t ON t.type_id = pt.type_id
+        GROUP BY t.name_type
+        ORDER BY average_base_total ASC;"""),
+
+    ("Requête 4 : capacité 'Overgrow', base_total décroissant",
+     """SELECT p.name AS name, p.base_total
+        FROM pokemon p
+        JOIN pokemonability pa ON pa.pokedex_number = p.pokedex_number
+        JOIN abilities a ON a.ability_id = pa.ability_id
+        WHERE a.name_ability = 'Overgrow'
+        ORDER BY p.base_total DESC;"""),
+
+    ("Requête 5 : type principal et secondaire, trié par nom",
+     """WITH ranked AS (
+            SELECT pt.pokedex_number, t.name_type,
+                   ROW_NUMBER() OVER (PARTITION BY pt.pokedex_number ORDER BY pt.type_id) AS rn
+            FROM pokemontype pt JOIN types t ON t.type_id = pt.type_id
+        )
+        SELECT p.name AS name,
+               r1.name_type AS primary_type,
+               r2.name_type AS secondary_type
+        FROM pokemon p
+        LEFT JOIN ranked r1 ON r1.pokedex_number = p.pokedex_number AND r1.rn = 1
+        LEFT JOIN ranked r2 ON r2.pokedex_number = p.pokedex_number AND r2.rn = 2
+        ORDER BY p.name
+        LIMIT 9;"""),
+
+    ("Requête 6 : total de stats supérieur à la moyenne de la génération",
+     """SELECT p.name AS name, p.generation, p.base_total AS total_stats
+        FROM pokemon p
+        WHERE p.base_total > (SELECT AVG(p2.base_total) FROM pokemon p2
+                              WHERE p2.generation = p.generation)
+        LIMIT 15;"""),
+
+    ("Requête 7 : Pokémon de type fire avec attaque > 100",
+     """SELECT p.name AS name, s.attack
+        FROM pokemon p
+        JOIN stats s ON s.pokedex_number = p.pokedex_number
+        JOIN pokemontype pt ON pt.pokedex_number = p.pokedex_number
+        JOIN types t ON t.type_id = pt.type_id
+        WHERE t.name_type = 'fire' AND s.attack > 100
+        LIMIT 12;"""),
+
+    ("Requête 8 : total de stats supérieur ou inférieur à la moyenne par génération",
+     """SELECT p.name AS pokemon_name,
+               p.generation AS pokemon_generation,
+               p.base_total AS total_stats,
+               CASE WHEN p.base_total > AVG(p.base_total) OVER (PARTITION BY p.generation)
+                    THEN 'Supérieur à la moyenne'
+                    ELSE 'Inférieur ou égal à la moyenne' END AS total_stats_comparison
+        FROM pokemon p
+        LIMIT 15;"""),
+]
+
+
+def afficher(colonnes, lignes):
+    largeurs = [len(c) for c in colonnes]
+    texte = [[("NULL" if v is None else str(v)) for v in ligne] for ligne in lignes]
+    for ligne in texte:
+        for i, v in enumerate(ligne):
+            largeurs[i] = max(largeurs[i], len(v))
+    print(" | ".join(c.ljust(largeurs[i]) for i, c in enumerate(colonnes)))
+    print("-+-".join("-" * w for w in largeurs))
+    for ligne in texte:
+        print(" | ".join(v.ljust(largeurs[i]) for i, v in enumerate(ligne)))
+    print(f"({len(texte)} ligne(s))")
+
+
+def main():
+    conn = psycopg2.connect(**DB)
+    try:
+        with conn.cursor() as cur:
+            for titre, sql in REQUETES:
+                print(f"\n=== {titre} ===")
+                try:
+                    cur.execute(sql)
+                    afficher([d[0] for d in cur.description], cur.fetchall())
+                except psycopg2.Error as e:
+                    conn.rollback()
+                    print(f"Erreur : {e.pgerror or e}")
+    finally:
+        conn.close()
+
+
+if __name__ == "__main__":
+    main()

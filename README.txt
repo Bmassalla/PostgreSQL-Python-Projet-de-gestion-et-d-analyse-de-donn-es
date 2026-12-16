@@ -2,7 +2,7 @@
 
 ## Présentation du projet
 
-Ce projet a été réalisé dans le cadre de ma formation Data Engineer chez DataScientest.
+Ce projet a été réalisé dans le cadre de ma formation Data Engineer chez LIORA (DataScientest).
 
 Il a pour objectif de mettre en pratique les compétences en conception de bases de données relationnelles, SQL, PostgreSQL et Python.
 

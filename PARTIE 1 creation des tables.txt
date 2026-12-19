@@ -1,4 +1,6 @@
+-------------------------------------------------------
 PARTIE 1: creation des tables
+-------------------------------------------------------
 CREATE TABLE anime_type (
     type_id   SERIAL PRIMARY KEY,
     name_type VARCHAR(20) NOT NULL UNIQUE

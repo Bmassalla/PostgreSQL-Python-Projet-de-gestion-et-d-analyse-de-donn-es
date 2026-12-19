@@ -1,4 +1,6 @@
- PARTIE 1 : insertion des données
+-------------------------------------------------------------------------
+PARTIE 1 : insertion des données
+ -------------------------------------------------------------------------
 
 INSERT INTO anime_type (type_id, name_type) VALUES (1,'TV'),(2,'Movie');
 

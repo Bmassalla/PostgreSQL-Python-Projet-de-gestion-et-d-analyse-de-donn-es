@@ -1,15 +1,20 @@
+===================================================================
 # PostgreSQL & Python – Projet de gestion et d'analyse de données
+===================================================================
 
+------------------------------------
 ## Présentation du projet
-
+---------------------------------------------
 Ce projet a été réalisé dans le cadre de ma formation Data Engineer chez LIORA (DataScientest).
 
 Il a pour objectif de mettre en pratique les compétences en conception de bases de données relationnelles, SQL, PostgreSQL et Python.
 
 Le projet est composé de trois parties.
 
-## Partie 1 – Conception d'une base de données Anime
 
+---------------------------------------------------
+## Partie 1 – Conception d'une base de données Anime
+---------------------------------------------------------
 - Analyse du dataset Anime.
 - Modélisation avec la méthode MERISE.
 - Normalisation des données selon les formes normales 1FN, 2FN et 3FN.
@@ -17,8 +22,10 @@ Le projet est composé de trois parties.
 - Insertion des données.
 - Documentation du modèle logique de données (MLD).
 
-## Partie 2 – Requêtes SQL sur Pokémon
 
+-----------------------------------------------
+## Partie 2 – Requêtes SQL sur Pokémon
+------------------------------------------------
 Réalisation de huit requêtes SQL permettant d'analyser les données Pokémon :
 
 - Comptage des Pokémon par type.
@@ -28,8 +35,9 @@ Réalisation de huit requêtes SQL permettant d'analyser les données Pokémon :
 - Identification des types principaux et secondaires.
 - Comparaison des statistiques par génération.
 
+--------------------------------------------------
 ## Partie 3 – Automatisation avec Python
-
+-------------------------------------------------------
 Développement d'un script Python utilisant `psycopg2` pour se connecter à PostgreSQL et exécuter automatiquement les huit requêtes SQL.
 
 ## Technologies utilisées
